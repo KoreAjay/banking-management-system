@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Bank | Banking Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>Ajay Bank</h2>
+                <span>Banking System</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#accounts" class="nav-link">▣ Accounts</a>
+            <a href="#transactions" class="nav-link">⇄ Transactions</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Banking Management System</span>
+            <small>Powered by Spring Boot</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your banking dashboard</p>
+            </div>
+            <button class="refresh-btn" onclick="loadDashboard()">
+                ↻ Refresh
+            </button>
+        </header>
+
+        <section id="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Accounts</span>
+                    <h2 id="totalAccounts">0</h2>
+                    <small>Registered accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Balance</span>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <small>Across all accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Backend Status</span>
+                    <h2 id="backendStatus">Checking...</h2>
+                    <small>Spring Boot connection</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="accounts">
+            <div class="section-heading">
+                <div>
+                    <h2>Accounts</h2>
+                    <p>Create and manage bank accounts</p>
+                </div>
+                <button class="primary-btn" onclick="openModal('accountModal')">
+                    + Create Account
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Account Holder</th>
+                        <th>Account Number</th>
+                        <th>Balance</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="accountTable">
+                    <tr>
+                        <td colspan="5" class="empty">Loading accounts...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="transactions">
+            <div class="section-heading">
+                <div>
+                    <h2>Money Transactions</h2>
+                    <p>Credit, debit or transfer money</p>
+                </div>
+            </div>
+
+            <div class="transaction-grid">
+                <div class="form-card">
+                    <h3>Credit Money</h3>
+                    <p>Add money to an account</p>
+                    <form id="creditForm">
+                        <label>Receiver Account Number</label>
+                        <input id="creditAccount" required placeholder="Enter account number">
+
+                        <label>Amount (₹)</label>
+                        <input id="creditAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                        <label>Description</label>
+                        <input id="creditDescription" placeholder="Optional description">
+
+                        <button class="primary-btn full-btn" type="submit">Credit Money</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Debit Money</h3>
+                    <p>Withdraw money from an account</p>
+                    <form id="debitForm">
+                        <label>Sender Account Number</label>
+                        <input id="debitAccount" required placeholder="Enter account number">
+
+                        <label>Amount (₹)</label>
+                        <input id="debitAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                        <label>Description</label>
+                        <input id="debitDescription" placeholder="Optional description">
+
+                        <button class="primary-btn full-btn" type="submit">Debit Money</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Transfer Money</h3>
+                    <p>Send money between accounts</p>
+                    <form id="transferForm">
+                        <label>From Account</label>
+                        <input id="fromAccount" required placeholder="Sender account number">
+
+                        <label>To Account</label>
+                        <input id="toAccount" required placeholder="Receiver account number">
+
+                        <label>Amount (₹)</label>
+                        <input id="transferAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                        <label>Description</label>
+                        <input id="transferDescription" placeholder="Optional description">
+
+                        <button class="primary-btn full-btn" type="submit">Transfer Money</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Search transactions using an account number</p>
+                </div>
+            </div>
+
+            <form id="historyForm" class="history-search">
+                <input id="historyAccount" required placeholder="Enter account number">
+                <button class="primary-btn" type="submit">Search History</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                    <tr>
+                        <td colspan="7" class="empty">Search an account to view transactions.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="message" class="message"></div>
+    </main>
+</div>
+
+<!-- Create Account Modal -->
+<div class="modal" id="accountModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Create Bank Account</h2>
+            <button class="close-btn" onclick="closeModal('accountModal')">×</button>
+        </div>
+
+        <form id="accountForm">
+            <label>Account Holder Name</label>
+            <input id="accountName" required maxlength="100" placeholder="Enter full name">
+
+            <label>Account Number</label>
+            <input id="accountNumber" required maxlength="20" placeholder="Enter unique account number">
+
+            <button class="primary-btn full-btn" type="submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
